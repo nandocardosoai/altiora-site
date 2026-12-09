@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altiora · Palestra 15/12</title>
+<meta name="claude:search" content="Landing page da palestra gratuita da Altiora, escola de IA para iniciantes, para donos de pequenos negócios. Mostra a data, o local, o que será mostrado na noite, a turma completa de 2027 com pagamento e como reservar a vaga, em fundo azul profundo com luz ciano e laranja. Página de evento, convite, inscrição.">
+<meta name="description" content="Palestra gratuita da Altiora em 15/12: coloque a IA para trabalhar na sua empresa. Presencial, em São José do Rio Preto, 30 vagas por convite.">
+<link rel="icon" href="assets/simbolo.png">
+<style>
+/* Altiora · Design System · tokens.css
+   Saída do design-system.md (mesma pasta). Não edite aqui sem atualizar o .md.
+   Fontes: Google Fonts (Space Grotesk, Inter, IBM Plex Mono).
+   Feito por: Claude, 2026-12-09 */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=Inter:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap');
+
+:root {
+  /* Paleta oficial */
+  --abissal: #0E1824;
+  --ardosia: #1C2A3A;
+  --ciano: #00A8F3;
+  --horizonte: #7CD4FD;
+  --laranja: #FF7A00;
+  --gelo: #F4F7FA;
+  --prata: #B0BAC5;
+  /* Derivadas (texto no tema claro) */
+  --ciano-profundo: #006FAA;
+  --brasa: #A84F00;
+  --grafite: #4A5A6B;
+  --abissal-fundo: #070D14;
+
+  /* Papéis (tema escuro, padrão) */
+  --bg: var(--abissal);
+  --surface: var(--ardosia);
+  --text: var(--gelo);
+  --text-muted: var(--prata);
+  --link: var(--ciano);
+  --highlight: var(--horizonte);
+  --border: rgba(176, 186, 197, 0.22);
+
+  /* Tipografia */
+  --font-title: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --fs-display: clamp(2.5rem, 5.5vw + 0.5rem, 4.5rem);
+  --fs-h1: clamp(2rem, 3vw + 0.75rem, 3rem);
+  --fs-h2: clamp(1.5rem, 1.5vw + 0.9rem, 2rem);
+  --fs-h3: clamp(1.25rem, 0.6vw + 1rem, 1.5rem);
+  --fs-lead: clamp(1.125rem, 0.6vw + 0.95rem, 1.375rem);
+  --fs-body: clamp(1.0625rem, 0.2vw + 1rem, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-label: 0.8125rem;
+  --lh-title: 1.15;
+  --lh-body: 1.6;
+  --tracking-title: -0.02em;
+  --tracking-label: 0.08em;
+
+  /* Espaço (base 8) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --container: 1200px;
+  --gutter: clamp(24px, 4vw, 48px);
+
+  /* Cantos */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
+
+  /* Sombras e brilhos */
+  --shadow-1: 0 16px 32px -8px rgba(14, 24, 36, 0.08);
+  --shadow-glass: 0 24px 48px -12px rgba(7, 13, 20, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+  --glow-ciano: 0 0 0 3px rgba(124, 212, 253, 0.55);
+  --glow-laranja: 0 10px 30px -8px rgba(255, 122, 0, 0.55);
+
+  /* Gradientes */
+  --grad-aurora: radial-gradient(120% 80% at 70% -10%, rgba(0, 168, 243, 0.35) 0%, rgba(14, 24, 36, 0) 60%), var(--abissal);
+  --grad-horizonte: linear-gradient(90deg, rgba(0,168,243,0) 0%, var(--ciano) 25%, var(--horizonte) 55%, var(--laranja) 85%, rgba(255,122,0,0) 100%);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Tema claro: use class="tema-claro" na seção ou no body */
+.tema-claro {
+  --bg: var(--gelo);
+  --surface: #FFFFFF;
+  --text: var(--abissal);
+  --text-muted: var(--grafite);
+  --link: var(--ciano-profundo);
+  --highlight: var(--ciano-profundo);
+  --border: rgba(74, 90, 107, 0.25);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Base */
+.altiora, body.altiora {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+.altiora h1, .altiora h2, .altiora h3, .a-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  line-height: var(--lh-title);
+  letter-spacing: var(--tracking-title);
+  margin: 0;
+}
+.altiora a:not(.a-btn) { color: var(--link); }
+.altiora :focus-visible { outline: none; box-shadow: var(--glow-ciano); border-radius: var(--r-sm); }
+
+/* Rótulo mono */
+.a-label {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--link);
+}
+
+/* Botões */
+.a-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 52px; padding: 0 var(--s-6);
+  font-family: var(--font-title); font-weight: 600; font-size: 1.0625rem;
+  letter-spacing: 0.01em; text-decoration: none;
+  border-radius: var(--r-md); border: 1px solid transparent; cursor: pointer;
+  transition: transform .2s var(--ease), filter .2s var(--ease), box-shadow .2s var(--ease);
+}
+.a-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.a-btn:focus-visible { box-shadow: var(--glow-ciano); }
+.a-btn[disabled], .a-btn.is-disabled { opacity: .4; pointer-events: none; }
+.a-btn--primario { background: var(--laranja); color: var(--abissal); box-shadow: var(--glow-laranja); }
+.a-btn--secundario { background: var(--ciano); color: var(--abissal); }
+.a-btn--fantasma { background: transparent; color: var(--text); border-color: var(--border); }
+@media (max-width: 640px) { .a-btn { min-height: 48px; width: 100%; } }
+
+/* Chip */
+.a-chip {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--r-pill);
+  font-size: var(--fs-small); font-weight: 500; color: var(--text-muted);
+}
+
+/* Vidro (do code.css de 09/12) */
+.a-glass, .altiora-glass-dark {
+  background: linear-gradient(135deg, rgba(244,247,250,.09) 0%, rgba(28,42,58,.35) 100%);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(176,186,197,.22);
+  border-top-color: rgba(244,247,250,.38);
+  border-left-color: rgba(244,247,250,.28);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-glass);
+}
+.tema-claro .a-glass, .altiora-glass-light {
+  background: linear-gradient(135deg, rgba(255,255,255,.72) 0%, rgba(244,247,250,.45) 100%);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  border: 1px solid rgba(176,186,197,.35);
+  border-top-color: rgba(255,255,255,.9);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1), inset 0 1px 0 0 rgba(255,255,255,.8);
+}
+
+/* Card */
+.a-card { padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); }
+
+/* Número de destaque */
+.a-numero { font-family: var(--font-title); font-weight: 700; font-size: clamp(3rem, 4vw + 1rem, 4rem); line-height: 1; color: var(--highlight); }
+
+/* Linha de luz */
+.a-luz { height: 1px; border: 0; background: var(--grad-horizonte); }
+
+/* Prompt */
+.a-prompt {
+  font-family: var(--font-mono); font-size: 0.9375rem; line-height: 1.6;
+  background: var(--abissal-fundo); color: var(--gelo);
+  border: 1px solid rgba(0,168,243,.3); border-radius: var(--r-md);
+  padding: var(--s-5); white-space: pre-wrap;
+}
+
+/* Campo */
+.a-field label { display: block; font-size: var(--fs-small); font-weight: 500; color: var(--text-muted); margin-bottom: var(--s-2); }
+.a-field input, .a-field select, .a-field textarea {
+  width: 100%; min-height: 48px; padding: 0 var(--s-4);
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  font: inherit;
+}
+.a-field input:focus { outline: none; border-color: var(--ciano); box-shadow: var(--glow-ciano); }
+
+/* Layout */
+.a-container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.a-section { padding-block: clamp(64px, 8vw, 96px); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* VOICE: convite claro e caloroso para iniciantes, sem jargão
+   IDEA: a curva de luz da marca como a "porta" da noite: do escuro para o resultado
+   PICTURE: vídeo em loop no hero (Curva Luminosa como pôster), Lentes no bloco da noite, Paisagem Ondulante no fechamento
+   COLOUR and TYPE: tokens oficiais, laranja só no CTA; Space Grotesk, Inter, IBM Plex Mono
+   LAYOUT: hero em tela cheia, seções em coluna, cards de vidro, ficha do evento e reserva no fim */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;overflow-x:clip}
+img{max-width:100%;display:block}
+.nav{position:fixed;inset:0 0 auto;z-index:10;border-radius:0;border-inline:0;border-top:0;transition:background .3s}
+.nav .a-container{display:flex;align-items:center;gap:24px;min-height:72px}
+.nav img{height:38px;width:auto}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{color:var(--prata)!important;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px}
+.nav ul a:hover{color:var(--gelo)!important}
+.nav .a-btn{min-height:44px;padding:0 20px;font-size:15px;width:auto}
+@media(max-width:860px){.nav ul{display:none}.nav .a-btn{margin-left:auto}}
+@media(max-width:420px){.nav img{height:30px}.nav .a-btn{padding:0 14px;font-size:14px}}
+
+.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:center;padding:120px 0 64px;background:var(--abissal);isolation:isolate;overflow:hidden}
+.hero .bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:url(assets/curva-luminosa.jpg) 70% 60%/cover no-repeat}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,24,36,.96) 0%,rgba(14,24,36,.82) 38%,rgba(14,24,36,.15) 75%),linear-gradient(0deg,var(--abissal) 0%,rgba(14,24,36,0) 30%)}
+.hero h1{font-size:var(--fs-display);max-width:13ch;margin:16px 0 20px}
+.hero h1 em{font-style:normal;color:var(--horizonte)}
+.hero .lead{font-size:var(--fs-lead);color:var(--prata);max-width:34ch;margin:0 0 28px}
+.hero .bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%;animation:kb 24s ease-in-out infinite alternate}
+.hero .bg .sweep{position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,transparent 35%,rgba(124,212,253,.10) 48%,rgba(255,122,0,.08) 52%,transparent 65%);background-size:250% 100%;animation:sweep 9s ease-in-out infinite;mix-blend-mode:screen}
+.hero .bg::after{z-index:2}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,1%)}}
+@keyframes sweep{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.hero h1,.hero .lead,.hero .chips,.hero .ctas,.hero .a-label{animation:up .9s var(--ease) both}
+.hero h1{animation-delay:.1s}.hero .lead{animation-delay:.25s}.hero .chips{animation-delay:.4s}.hero .ctas{animation-delay:.55s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 32px;padding:0;list-style:none}
+.chips li{background:rgba(14,24,36,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+@media(max-width:700px){.hero .bg{background-position:62% 40%}.hero .bg::after{background:linear-gradient(0deg,rgba(14,24,36,.97) 0%,rgba(14,24,36,.85) 55%,rgba(14,24,36,.35) 100%)}.hero{align-items:flex-end}}
+
+.head{max-width:760px;margin-bottom:48px}
+.head h2{font-size:var(--fs-h1);margin:12px 0 16px}
+.head p{color:var(--prata);font-size:var(--fs-lead);margin:0}
+.tema-claro .head p{color:var(--grafite)}
+
+.perfis{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.quem-bg{position:relative;isolation:isolate;overflow:hidden}
+.quem-bg::before,.quem-bg::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(80px);pointer-events:none}
+.quem-bg::before{width:60vw;height:60vw;max-width:820px;max-height:820px;left:-12%;top:18%;background:radial-gradient(circle,rgba(0,168,243,.22),rgba(0,168,243,0) 70%)}
+.quem-bg::after{width:40vw;height:40vw;max-width:560px;max-height:560px;right:-8%;bottom:-10%;background:radial-gradient(circle,rgba(124,212,253,.22),rgba(124,212,253,0) 70%)}
+.perfis-wrap{position:relative;isolation:isolate}
+.perfis-wrap .orb{position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.perfis-wrap .o1{width:340px;height:340px;left:4%;top:-60px;background:radial-gradient(circle at 35% 35%,#7CD4FD,#00A8F3 55%,#0068a8)}
+.perfis-wrap .o2{width:170px;height:170px;left:33%;bottom:-40px;background:radial-gradient(circle at 35% 35%,#ffb36b,#FF7A00 60%,#c95f00)}
+.perfis-wrap .o3{width:280px;height:280px;right:2%;top:-40px;background:radial-gradient(circle at 40% 35%,#bfe9ff,#00A8F3 60%,#0E1824)}
+@media(max-width:700px){.perfis-wrap .o1{width:220px;height:220px}.perfis-wrap .o2{display:none}.perfis-wrap .o3{width:200px;height:200px;top:auto;bottom:10%}}
+.perfil.a-glass{padding:28px;color:var(--gelo);background:linear-gradient(135deg,rgba(0,150,225,.45) 0%,rgba(10,35,65,.66) 100%);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.35);border-top-color:rgba(255,255,255,.75);border-left-color:rgba(255,255,255,.55);box-shadow:0 24px 48px -16px rgba(0,80,140,.45),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.15)}
+.perfil.a-glass h3{color:#fff}.perfil.a-glass p{color:rgba(244,247,250,.9)!important}
+.perfil .n{font:700 clamp(2rem,2vw + 1rem,2.5rem)/1 var(--font-title);color:var(--laranja);letter-spacing:-.02em}
+.perfil h3{font-size:var(--fs-h3);margin:12px 0 8px}
+.perfil p{margin:0;color:var(--prata)}
+.nota{margin-top:32px;font-size:var(--fs-lead);font-family:var(--font-title);font-weight:600;color:var(--abissal)}
+
+.labs-wrap{position:relative;border-radius:var(--r-xl);overflow:hidden;padding:clamp(20px,4vw,56px);background:#0b131d url(assets/lentes.jpg) 80% 50%/cover}
+.labs-wrap::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,24,36,.85),rgba(14,24,36,.35))}
+.labs{position:relative;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.lab{padding:28px}
+.lab h3{font-size:var(--fs-h3);margin:10px 0 8px}
+.lab p{margin:0;color:var(--prata)}
+
+.regra{text-align:center;padding-block:clamp(64px,9vw,120px);position:relative}
+.regra .dot{width:14px;height:14px;border-radius:50%;background:var(--laranja);margin:0 auto 28px;box-shadow:0 0 24px 4px rgba(255,122,0,.55)}
+.regra p{font:700 clamp(2.25rem,5vw + .5rem,4.5rem)/1.08 var(--font-title);letter-spacing:-.02em;margin:0}
+.regra p span{color:var(--horizonte)}
+.regra small{display:block;color:var(--prata);font-size:var(--fs-lead);margin-top:20px}
+
+.leva{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.leva .a-card h3{font-size:var(--fs-h3);margin:16px 0 8px}
+.leva .a-card p{margin:0;color:var(--prata)}
+.dias{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:1px solid rgba(176,186,197,.15)}
+.dias li{display:flex;gap:16px;align-items:baseline;padding:18px 4px;border-bottom:1px solid rgba(176,186,197,.15)}
+.dias b{font:700 15px var(--font-mono);color:var(--ciano);flex:none;width:52px}
+
+.ficha{display:grid;gap:24px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:stretch}
+@media(max-width:820px){.ficha{grid-template-columns:minmax(0,1fr)}}
+.ficha dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:18px 24px;padding:clamp(24px,4vw,40px)}
+.ficha dt{font:600 13px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ciano);padding-top:4px}
+.ficha dd{margin:0;font-size:var(--fs-lead)}
+.ficha dd small{display:block;color:var(--prata);font-size:var(--fs-small)}
+@media(max-width:480px){.ficha dl{grid-template-columns:1fr;gap:4px}.ficha dd{margin-bottom:14px}}
+.quem{padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;justify-content:center}
+.quem h3{font-size:var(--fs-h2);margin:12px 0}
+.quem p{color:var(--prata);margin:0}
+
+.oferta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,4vw,48px);align-items:center;background-color:var(--ardosia)}
+.oferta h2{font-size:var(--fs-h1);margin:12px 0 14px}
+.oferta p{color:var(--prata);font-size:var(--fs-lead);margin:0 0 24px;max-width:46ch}
+.oferta .chips{margin:0}
+.preco{display:flex;flex-direction:column;gap:10px;padding:clamp(20px,3vw,32px);border-radius:var(--r-lg);background:rgba(14,24,36,.6);border:1px solid var(--border)}
+.preco strong{font:700 clamp(2.5rem,3vw + 1rem,3.5rem)/1 var(--font-title);color:var(--gelo);letter-spacing:-.02em;white-space:nowrap}
+.preco small{color:var(--prata);font-size:var(--fs-small)}
+.preco .a-btn{margin:4px 0 0;width:100%}
+.preco strong.sob{font-size:clamp(2rem,2vw + 1rem,2.75rem)}
+@media(max-width:820px){.oferta{grid-template-columns:minmax(0,1fr)}}
+.fim{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding-block:clamp(96px,12vw,160px) clamp(64px,8vw,96px)}
+.fim .bg{position:absolute;inset:0;z-index:-1;background:url(assets/paisagem-ondulante.jpg) center 70%/cover}
+.fim .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--abissal) 0%,rgba(14,24,36,.72) 35%,rgba(14,24,36,.6) 70%,var(--abissal) 100%)}
+.fim h2{font-size:var(--fs-h1);margin:14px auto 16px;max-width:18ch}
+.fim p{color:var(--gelo);font-size:var(--fs-lead);margin:0 auto 32px;max-width:44ch}
+.fim .contato{margin-top:24px;font-size:var(--fs-small);color:var(--prata)}
+
+footer{padding-block:40px;border-top:0;position:relative}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--grad-horizonte)}
+footer .a-container{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+footer img{height:34px;width:auto}
+footer p{margin:0;color:var(--prata);font-size:var(--fs-small);max-width:52ch}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* MOVIMENTO (todas as dobras) */
+.rv{transition-delay:calc(var(--i,0) * 110ms)}
+.rv.from-left{transform:translateX(-28px)}.rv.from-right{transform:translateX(28px)}.rv.zoom{transform:scale(.94)}
+.rv.in.from-left,.rv.in.from-right,.rv.in.zoom{transform:none}
+.nav{transition:background .4s var(--ease),box-shadow .4s var(--ease)}
+.nav.scrolled{background:rgba(14,24,36,.82);box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+.perfis-wrap .orb{animation:float 14s ease-in-out infinite alternate}
+.perfis-wrap .o2{animation-duration:10s;animation-delay:-3s}.perfis-wrap .o3{animation-duration:17s;animation-delay:-6s}
+@keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-24px) scale(1.06)}100%{transform:translate(-20px,18px) scale(.96)}}
+.perfil,.lab,.leva .a-card,.ficha>*{transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease),opacity .7s var(--ease)}
+.perfil:hover,.lab:hover,.leva .a-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -20px rgba(0,168,243,.45),inset 0 1px 0 rgba(255,255,255,.45);border-color:rgba(124,212,253,.6)}
+.perfil,.lab,.leva .a-card,.oferta{position:relative;overflow:hidden}
+.perfil::after,.lab::after,.leva .a-card::after,.oferta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);pointer-events:none;transition:left .9s var(--ease)}
+.perfil:hover::after,.lab:hover::after,.leva .a-card:hover::after{left:130%}
+.oferta::after{animation:shine 7s ease-in-out infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:140%}}
+.labs-wrap{background-size:115% auto;animation:pan 26s ease-in-out infinite alternate}
+@keyframes pan{from{background-position:70% 40%}to{background-position:95% 60%}}
+.regra .dot{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 18px 2px rgba(255,122,0,.45);transform:scale(1)}50%{box-shadow:0 0 38px 10px rgba(255,122,0,.65);transform:scale(1.25)}}
+.regra p span{background:linear-gradient(90deg,var(--horizonte),#fff 45%,var(--ciano) 55%,var(--horizonte));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:glow 6s linear infinite}
+@keyframes glow{from{background-position:100% 0}to{background-position:-150% 0}}
+.a-numero{display:inline-block}
+.fim .bg{animation:drift 30s ease-in-out infinite alternate;background-size:120% auto}
+@keyframes drift{from{background-position:40% 70%}to{background-position:60% 60%}}
+.fim .a-btn--primario{animation:cta 2.8s ease-in-out infinite}
+@keyframes cta{0%,100%{box-shadow:0 10px 30px -8px rgba(255,122,0,.55)}50%{box-shadow:0 10px 44px -2px rgba(255,122,0,.85)}}
+footer::before{background-size:200% 100%;animation:line 8s linear infinite}
+@keyframes line{from{background-position:0 0}to{background-position:200% 0}}
+.head .a-label{display:inline-block;position:relative}
+.head.in .a-label::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:var(--grad-horizonte);transform-origin:left;animation:grow .9s var(--ease) .3s both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.chips .a-chip{transition:border-color .3s,color .3s}.chips .a-chip:hover{border-color:var(--horizonte);color:var(--gelo)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.regra p span{color:var(--horizonte);background:none}}
+</style>
+</head>
+<body class="altiora">
+
+<header class="nav a-glass">
+  <div class="a-container">
+    <a href="#topo" aria-label="Altiora, início"><img src="assets/logo-horizontal.png" alt="Altiora, escola de IA para iniciantes"></a>
+    <ul>
+      <li><a href="#para-quem">Para quem</a></li>
+      <li><a href="#a-noite">A noite</a></li>
+      <li><a href="#depois">Depois</a></li>
+      <li><a href="#local">Local</a></li>
+      <li><a href="#inscricao">Turma 2027</a></li>
+    </ul>
+    <a class="a-btn a-btn--primario" href="#reservar">Reservar vaga</a>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <div class="bg" role="img" aria-label="Uma pessoa diante de uma grande curva de luz azul e laranja"><video class="bg-video" autoplay muted loop playsinline preload="metadata" poster="assets/curva-luminosa.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video><span class="sweep" aria-hidden="true"></span></div>
+  <div class="a-container">
+    <span class="a-label">Encontro exclusivo // 15.12.2026</span>
+    <h1>Coloque a IA para trabalhar <em>na sua empresa.</em></h1>
+    <p class="lead">Vá além das perguntas. Saia com as primeiras diretrizes de IA para sua empresa e um plano de testes de 7 dias.</p>
+    <ul class="chips">
+      <li class="a-chip">Terça, 15/12 · 18h às 22h</li>
+      <li class="a-chip">Presencial · Coffee break</li>
+      <li class="a-chip">30 vagas, só para convidados</li>
+    </ul>
+    <div class="ctas">
+      <a class="a-btn a-btn--primario" href="#reservar">Reservar minha vaga →</a>
+      <a class="a-btn a-btn--fantasma" href="#a-noite">Ver o que vamos fazer</a>
+    </div>
+  </div>
+</section>
+
+<section class="a-section tema-claro quem-bg" id="para-quem">
+  <div class="a-container">
+    <div class="head rv">
+      <span class="a-label">Para quem //</span>
+      <h2>Para quem tem um pequeno negócio e ainda está começando com IA.</h2>
+      <p>Donos e gestores que querem resultado no dia a dia. Não precisa saber programar nem entender de tecnologia.</p>
+    </div>
+    <div class="perfis-wrap"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="perfis" id="perfis"></div></div>
+    <p class="nota rv">Se você se viu em um deles, esta noite é para você.</p>
+  </div>
+</section>
+
+<section class="a-section" id="a-noite">
+  <div class="a-container">
+    <div class="head rv">
+      <span class="a-label">A noite //</span>
+      <h2>Uma noite para ver a IA funcionando.</h2>
+      <p>Tudo demonstrado ao vivo no telão, passo a passo, com exemplos de pequenos negócios. Não precisa levar notebook: é só assistir, anotar e tirar suas dúvidas.</p>
+    </div>
+    <div class="labs-wrap rv zoom">
+      <div class="labs" id="labs"></div>
+    </div>
+  </div>
+</section>
+
+<section class="regra a-container rv" aria-label="A regra da Altiora">
+  <div class="dot" aria-hidden="true"></div>
+  <p>A IA prepara. <span>Você aprova.</span></p>
+  <small>A regra que vale para tudo o que a IA fizer na sua empresa.</small>
+</section>
+
+<section class="a-section" id="depois" style="padding-top:0">
+  <div class="a-container">
+    <div class="head rv">
+      <span class="a-label">Você sai com //</span>
+      <h2>O que você leva para casa.</h2>
+    </div>
+    <div class="leva">
+      <div class="a-card rv" style="--i:0"><div class="a-numero" data-count="3">3</div><h3>Regras de IA da sua empresa</h3><p>O semáforo dos dados: o que pode, o que pede cuidado e o que nunca vai para a IA.</p></div>
+      <div class="a-card rv" style="--i:1"><div class="a-numero" data-count="7">7</div><h3>Dias de testes para começar</h3><p>Um plano simples para você colocar em prática na semana seguinte, no seu próprio negócio.</p></div>
+      <div class="a-card rv" style="--i:2"><div class="a-numero">2027</div><h3>O próximo passo</h3><p>Você conhece a turma completa de fevereiro de 2027 e pode garantir a sua vaga ali mesmo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="a-section" id="local" style="padding-top:0">
+  <div class="a-container ficha">
+    <dl class="a-card rv from-left">
+      <dt>Data</dt><dd>Terça, 15 de dezembro de 2026</dd>
+      <dt>Horário</dt><dd>18h às 22h</dd>
+      <dt>Local</dt><dd>Comfort Suites São José do Rio Preto<small>Av. Brigadeiro Faria Lima, 5005 · Vila São José · <a href="https://www.google.com/maps/search/?api=1&query=Comfort+Suites+S%C3%A3o+Jos%C3%A9+do+Rio+Preto+Av.+Brigadeiro+Faria+Lima+5005">abrir no mapa</a></small></dd>
+      <dt>Formato</dt><dd>Presencial, com coffee break</dd>
+      <dt>Vagas</dt><dd>30, exclusivas para convidados</dd>
+      <dt>Investimento</dt><dd>Gratuito</dd>
+    </dl>
+    <div class="quem a-glass rv from-right" style="--i:1">
+      <span class="a-label">Quem conduz //</span>
+      <h3>Fernando Cardoso e Karlen</h3>
+      <p>Sócios da Altiora · escola de IA para iniciantes. Uma noite para você sair usando a IA no seu negócio, com calma e com método.</p>
+    </div>
+  </div>
+</section>
+
+<section class="a-section" id="inscricao" style="padding-top:0">
+  <div class="a-container">
+    <div class="oferta a-glass rv zoom">
+      <div>
+        <span class="a-label">Turma completa // 22.02.2027</span>
+        <h2>Estamos preparando um treinamento premium, na medida certa para empresários.</h2>
+        <p>5 encontros de 4 horas para levar a IA para a rotina da sua empresa, passo a passo, do primeiro clique ao resultado. Conteúdo direto ao ponto, com foco no seu negócio.</p>
+        <ul class="chips" aria-label="Formas de pagamento"><li class="a-chip">Pix</li><li class="a-chip">Cartão de crédito</li><li class="a-chip">Boleto</li></ul>
+      </div>
+      <div class="preco">
+        <small>Valor do investimento</small>
+        <strong class="sob">Sob consulta</strong>
+        <small>Fale com a gente e receba a proposta com as condições de pagamento: Pix, boleto ou em até 10x no cartão.</small>
+        <a class="a-btn a-btn--primario" href="https://wa.me/5511975459901?text=Ol%C3%A1%2C%20quero%20saber%20o%20investimento%20da%20turma%20completa%20da%20Altiora%20(fevereiro%20de%202027)." target="_blank" rel="noopener">Consultar valor no WhatsApp →</a>
+        <a class="a-btn a-btn--fantasma" href="https://link.mercadopago.com.br/fernandoaltiora" target="_blank" rel="noopener" data-checkout>Já combinei: pagar agora</a>
+        <small>Pagamento seguro pelo Mercado Pago</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fim" id="reservar">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="a-container rv">
+    <span class="a-label">Reservar //</span>
+    <h2>Garanta a sua vaga para o dia 15.</h2>
+    <p>As vagas são por convite. Fale com o Karlen ou com o Fernando e confirme a sua presença.</p>
+    <a class="a-btn a-btn--primario" href="https://wa.me/5511975459901?text=Ol%C3%A1%2C%20quero%20reservar%20minha%20vaga%20na%20palestra%20da%20Altiora%20em%2015%2F12." target="_blank" rel="noopener">Reservar pelo WhatsApp →</a>
+    <div class="contato">WhatsApp: (11) 97545-9901 · com Karlen ou Fernando</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="a-container">
+    <img src="assets/logo-horizontal.png" alt="Altiora, escola de IA para iniciantes">
+    <p>IA aplicada ao dia a dia da sua empresa, do primeiro clique ao resultado. · © 2026 Altiora</p>
+  </div>
+</footer>
+
+<script>
+{
+const perfis=[['Sem tempo','Quer usar IA, mas a rotina da empresa não deixou parar para aprender.'],['Longe da tecnologia','Prefere o papel e a conversa. Aqui tudo é explicado passo a passo.'],['Com medo de ficar para trás','Vê todo mundo falando de IA e quer entender o que serve para o seu negócio.'],['Já usa, mas solto','Faz perguntas ao ChatGPT de vez em quando e quer método e resultado.']];
+document.getElementById('perfis').innerHTML=perfis.map((p,i)=>`<article class="perfil a-glass rv" style="--i:${i}"><span class="n">0${i+1}</span><h3>${p[0]}</h3><p>${p[1]}</p></article>`).join('');
+const labs=[['Ao vivo //','O bom pedido','Como pedir para a IA com contexto, objetivo e formato, num problema real de pequeno negócio.'],['Segurança //','O semáforo dos dados','As 3 regras de IA da sua empresa e o que nunca colar na ferramenta.'],['Ao vivo //','Instrução em português','Uma tarefa do dia a dia pedida do jeito certo, e como conferir a resposta antes de usar.'],['Ao vivo //','Raio-x da presença digital','Uma empresa e seus concorrentes vistos pela IA em poucos minutos.']];
+document.getElementById('labs').innerHTML=labs.map((l,i)=>`<article class="lab a-glass rv" style="--i:${i}"><span class="a-label">${l[0]}</span><h3>${l[1]}</h3><p>${l[2]}</p></article>`).join('');
+const nav=document.querySelector('.nav');const onS=()=>nav.classList.toggle('scrolled',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count;if(red)return;el.textContent='0';const io2=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io2.disconnect();let k=0;const t=setInterval(()=>{k++;el.textContent=k;if(k>=n)clearInterval(t)},Math.max(60,700/n))},{threshold:.5});io2.observe(el)});
+const els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));
+}
+</script>
+</body>
+</html>
