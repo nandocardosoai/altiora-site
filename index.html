@@ -349,6 +349,36 @@ footer::before{background-size:200% 100%;animation:line 8s linear infinite}
 .head.in .a-label::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:var(--grad-horizonte);transform-origin:left;animation:grow .9s var(--ease) .3s both}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .chips .a-chip{transition:border-color .3s,color .3s}.chips .a-chip:hover{border-color:var(--horizonte);color:var(--gelo)}
+/* imagens de referência */
+.regra-faixa{position:relative;isolation:isolate;overflow:hidden;background:#020a17;min-height:clamp(420px,52vw,640px);display:flex;align-items:center}
+.regra-bg{position:absolute;inset:0;z-index:-1;background:url(assets/mao-orbe.jpg) 0 50%/auto 112% no-repeat}
+.regra-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,10,23,0) 38%,rgba(2,10,23,.85) 62%,#020a17 78%),linear-gradient(0deg,var(--abissal) 0%,rgba(14,24,36,0) 18%),linear-gradient(180deg,var(--abissal) 0%,rgba(14,24,36,0) 18%)}
+.regra-faixa .a-container{display:flex;justify-content:flex-end;width:100%}
+.regra-faixa .regra{text-align:left;max-width:560px;padding-block:clamp(48px,7vw,96px)}
+.regra-faixa .regra .dot{margin:0 0 28px}
+.leva-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:stretch}
+.leva-grid .leva{grid-template-columns:1fr;gap:16px}
+.leva-img{margin:0;border-radius:var(--r-xl);overflow:hidden;position:relative;min-height:320px;background:#001326;border:1px solid rgba(124,212,253,.14)}
+.leva-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;transition:transform 1.2s ease}
+.leva-img:hover img{transform:scale(1.04)}
+.ondas{position:relative;isolation:isolate;overflow:hidden}
+.ondas-bg{position:absolute;inset:0;z-index:-1;background:url(assets/ondas-cosmicas.jpg) 50% 50%/cover no-repeat}
+.ondas-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--abissal) 0%,rgba(14,24,36,.35) 30%,rgba(14,24,36,.35) 70%,var(--abissal) 100%)}
+.ondas .oferta{background-color:rgba(28,42,58,.62);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+@media(max-width:860px){
+.regra-faixa{display:block;min-height:0;padding-top:min(62vw,420px)}
+.regra-bg{bottom:auto;height:min(70vw,470px);background-size:cover;background-position:30% 50%}
+.regra-bg::after{background:linear-gradient(0deg,#05090f 0%,rgba(5,9,15,0) 45%),linear-gradient(180deg,var(--abissal) 0%,rgba(14,24,36,0) 20%)}
+.regra-faixa .regra{padding-top:0}
+.leva-grid{grid-template-columns:1fr}
+.leva-img{min-height:0;aspect-ratio:4/5;max-height:520px}
+}
+@media(prefers-reduced-motion:no-preference){
+.regra-bg{animation:kb-mao 22s ease-in-out infinite alternate}
+.ondas-bg{animation:kb-ondas 30s ease-in-out infinite alternate}
+@keyframes kb-mao{from{transform:scale(1)}to{transform:scale(1.07) translateX(-1.5%)}}
+@keyframes kb-ondas{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.1) translateX(-3%)}}
+}
 /* faixa de IAs */
 .ias{background:var(--abissal);padding:28px 0 36px;border-top:1px solid rgba(124,212,253,.12);border-bottom:1px solid rgba(124,212,253,.12)}
 .ias-tit{text-align:center;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--prata);margin:0 0 20px;padding:0 20px}
@@ -432,22 +462,30 @@ footer::before{background-size:200% 100%;animation:line 8s linear infinite}
   </div>
 </section>
 
-<section class="regra a-container rv" aria-label="A regra da Altiora">
-  <div class="dot" aria-hidden="true"></div>
-  <p>A IA prepara. <span>Você aprova.</span></p>
-  <small>A regra que vale para tudo o que a IA fizer na sua empresa.</small>
+<section class="regra-faixa" aria-label="A regra da Altiora">
+  <div class="regra-bg" role="img" aria-label="Uma mão segurando uma esfera de luz azul"></div>
+  <div class="a-container">
+    <div class="regra rv from-right">
+      <div class="dot" aria-hidden="true"></div>
+      <p>A IA prepara. <span>Você aprova.</span></p>
+      <small>A regra que vale para tudo o que a IA fizer na sua empresa: a decisão fica na sua mão.</small>
+    </div>
+  </div>
 </section>
 
-<section class="a-section" id="depois" style="padding-top:0">
+<section class="a-section" id="depois">
   <div class="a-container">
     <div class="head rv">
       <span class="a-label">Você sai com //</span>
       <h2>O que você leva para casa.</h2>
     </div>
+    <div class="leva-grid">
+    <figure class="leva-img rv from-left"><img src="assets/aprendizado-negocio.jpg" alt="Do aprendizado de IA à inteligência de negócio" loading="lazy" width="900" height="1125"></figure>
     <div class="leva">
       <div class="a-card rv" style="--i:0"><div class="a-numero" data-count="3">3</div><h3>Regras de IA da sua empresa</h3><p>O semáforo dos dados: o que pode, o que pede cuidado e o que nunca vai para a IA.</p></div>
       <div class="a-card rv" style="--i:1"><div class="a-numero" data-count="7">7</div><h3>Dias de testes para começar</h3><p>Um plano simples para você colocar em prática na semana seguinte, no seu próprio negócio.</p></div>
       <div class="a-card rv" style="--i:2"><div class="a-numero">2027</div><h3>O próximo passo</h3><p>Você conhece a turma completa de fevereiro de 2027 e pode garantir a sua vaga ali mesmo.</p></div>
+    </div>
     </div>
   </div>
 </section>
@@ -470,7 +508,8 @@ footer::before{background-size:200% 100%;animation:line 8s linear infinite}
   </div>
 </section>
 
-<section class="a-section" id="inscricao" style="padding-top:0">
+<section class="a-section ondas" id="inscricao">
+  <div class="ondas-bg" aria-hidden="true"></div>
   <div class="a-container">
     <div class="oferta a-glass rv zoom">
       <div>
