@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Altiora · Palestra 15/12</title>
-<meta name="claude:search" content="Landing page da palestra gratuita da Altiora, escola de IA para iniciantes, para donos de pequenos negócios. Mostra a data, o local, o que será mostrado na noite, a turma completa de 2027 com pagamento e como reservar a vaga, em fundo azul profundo com luz ciano e laranja. Página de evento, convite, inscrição.">
+<title>Altiora · Escola de IA para Iniciantes · Turma de fevereiro de 2027</title>
+<meta name="claude:search" content="Página institucional da Altiora, escola de IA para iniciantes, para donos de pequenos negócios. Mostra a turma de fevereiro de 2027 (datas, local, investimento), as 5 noites do treinamento, por que começar agora, como funciona a inscrição e o contato, em fundo azul profundo com luz ciano e laranja.">
 <script>document.documentElement.classList.add('js')</script>
-<meta name="description" content="Palestra gratuita da Altiora em 15/12: coloque a IA para trabalhar na sua empresa. Presencial, em São José do Rio Preto, 30 vagas por convite.">
+<meta name="description" content="Treinamento presencial de 5 noites para donos de pequenos negócios colocarem a IA para trabalhar na empresa. Turma de 22 a 26/02/2027 em São José do Rio Preto.">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://altiora.ia.br/">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Altiora">
 <meta property="og:url" content="https://altiora.ia.br/">
 <meta property="og:title" content="Coloque a IA para trabalhar na sua empresa · Altiora">
-<meta property="og:description" content="Encontro exclusivo em 15/12, das 18h às 22h, em São José do Rio Preto. Presencial, gratuito e com 30 vagas para convidados.">
+<meta property="og:description" content="Treinamento presencial de 5 noites para donos de pequenos negócios. Turma de 22 a 26/02/2027, das 18h às 22h, em São José do Rio Preto. Vagas limitadas.">
 <meta property="og:image" content="https://altiora.ia.br/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -411,6 +411,19 @@ footer p{margin:0;color:var(--prata);font-size:var(--fs-small);max-width:52ch}
 @media(max-width:640px){.ias-trilho{gap:32px}.ias-trilho li{font-size:16px}.ias-trilho svg{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){.ias-trilho{animation:none}.ias-faixa{flex-wrap:wrap;justify-content:center;-webkit-mask-image:none;mask-image:none}.ias-trilho[aria-hidden]{display:none}.ias-trilho{flex-wrap:wrap;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.js .rv,.js .rv.from-left,.js .rv.from-right,.js .rv.zoom{opacity:1;transform:none}}
+/* LP fixa (16/12/2026) */
+.labs-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1100px){.labs-5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.labs-5{grid-template-columns:minmax(0,1fr)}}
+.fonte{margin:24px 0 0;font-size:14px;color:var(--prata)}
+.passos{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.form-bloco{padding:clamp(24px,4vw,48px);text-align:center}
+.form-bloco h2{font-size:var(--fs-h1);margin:12px 0 16px}
+.form-bloco .em-breve{font:600 var(--fs-h3) var(--font-title);color:var(--horizonte);margin:0 0 8px}
+.form-bloco p{color:var(--prata);margin:0}
+.preco a:not(.a-btn){color:var(--horizonte)}
+footer .legal{font-size:14px;color:var(--prata)}
+footer .legal a{color:var(--prata)}
 </style>
 </head>
 <body class="altiora">
@@ -421,12 +434,12 @@ footer p{margin:0;color:var(--prata);font-size:var(--fs-small);max-width:52ch}
     <a href="#topo" aria-label="Altiora, início"><img src="assets/logo-horizontal.svg" width="215" height="76" alt="Altiora, escola de IA para iniciantes"></a>
     <ul>
       <li><a href="#para-quem">Para quem</a></li>
-      <li><a href="#a-noite">A noite</a></li>
-      <li><a href="#depois">Depois</a></li>
-      <li><a href="#local">Local</a></li>
-      <li><a href="#inscricao">Turma 2027</a></li>
+      <li><a href="#noites">As 5 noites</a></li>
+      <li><a href="#por-que-agora">Por que agora</a></li>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#contato">Contato</a></li>
     </ul>
-    <a class="a-btn a-btn--primario" href="#reservar">Reservar vaga</a>
+    <a class="a-btn a-btn--primario" href="#turmas">Ver turmas</a>
   </div>
 </header>
 
@@ -434,17 +447,17 @@ footer p{margin:0;color:var(--prata);font-size:var(--fs-small);max-width:52ch}
 <section class="hero">
   <div class="bg" role="img" aria-label="Uma pessoa diante de uma grande curva de luz azul e laranja"><span class="sweep" aria-hidden="true"></span></div>
   <div class="a-container">
-    <span class="a-label">Encontro exclusivo // 15.12.2026</span>
+    <span class="a-label">Altiora // Escola de IA para Iniciantes</span>
     <h1>Coloque a IA para trabalhar <em>na sua empresa.</em></h1>
-    <p class="lead">Vá além das perguntas. Saia com as primeiras diretrizes de IA para sua empresa e um plano de testes de 7 dias.</p>
+    <p class="lead">IA aplicada ao dia a dia da sua empresa, do primeiro clique ao resultado. Treinamento presencial de 5 noites para donos de pequenos negócios.</p>
     <ul class="chips">
-      <li class="a-chip">Terça, 15/12 · 18h às 22h</li>
-      <li class="a-chip">Presencial · Coffee break</li>
-      <li class="a-chip">30 vagas, só para convidados</li>
+      <li class="a-chip">22 a 26/02/2027 · 18h às 22h</li>
+      <li class="a-chip">Presencial · São José do Rio Preto</li>
+      <li class="a-chip">Vagas limitadas</li>
     </ul>
     <div class="ctas">
-      <a class="a-btn a-btn--primario" href="#reservar">Reservar minha vaga →</a>
-      <a class="a-btn a-btn--fantasma" href="#a-noite">Ver o que vamos fazer</a>
+      <a class="a-btn a-btn--primario" href="#turmas">Ver turmas →</a>
+      <a class="a-btn a-btn--fantasma" href="#noites">O que você vai fazer</a>
     </div>
   </div>
 </section>
@@ -462,7 +475,7 @@ footer p{margin:0;color:var(--prata);font-size:var(--fs-small);max-width:52ch}
     <div class="head rv">
       <span class="a-label">Para quem //</span>
       <h2>Para quem tem um pequeno negócio e ainda está começando com IA.</h2>
-      <p>Donos e gestores que querem resultado no dia a dia. Não precisa saber programar nem entender de tecnologia.</p>
+      <p>Donos e gestores que querem resultado no dia a dia. Não precisa saber programar. Pode vir você ou o seu braço direito: quem vai fazer a IA acontecer na sua empresa.</p>
     </div>
     <div class="perfis-wrap"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="perfis" id="perfis">
       <article class="perfil a-glass rv" style="--i:0"><span class="n">01</span><h3>Sem tempo</h3><p>Quer usar IA, mas a rotina da empresa não deixou parar para aprender.</p></article>
@@ -470,104 +483,136 @@ footer p{margin:0;color:var(--prata);font-size:var(--fs-small);max-width:52ch}
       <article class="perfil a-glass rv" style="--i:2"><span class="n">03</span><h3>Com medo de ficar para trás</h3><p>Vê todo mundo falando de IA e quer entender o que serve para o seu negócio.</p></article>
       <article class="perfil a-glass rv" style="--i:3"><span class="n">04</span><h3>Já usa, mas solto</h3><p>Faz perguntas ao ChatGPT de vez em quando e quer método e resultado.</p></article>
     </div></div>
-    <p class="nota rv">Se você se viu em um deles, esta noite é para você.</p>
+    <p class="nota rv">Se você se viu em um deles, a turma de fevereiro é para você.</p>
   </div>
 </section>
 
-<section class="a-section" id="a-noite">
-  <div class="a-container">
-    <div class="head rv">
-      <span class="a-label">A noite //</span>
-      <h2>Uma noite para ver a IA funcionando.</h2>
-      <p>Tudo demonstrado ao vivo no telão, passo a passo, com exemplos de pequenos negócios. Não precisa levar notebook: é só assistir, anotar e tirar suas dúvidas.</p>
-    </div>
-    <div class="labs-wrap rv zoom">
-      <div class="labs" id="labs">
-        <article class="lab a-glass rv" style="--i:0"><span class="a-label">Ao vivo //</span><h3>O bom pedido</h3><p>Como pedir para a IA com contexto, objetivo e formato, num problema real de pequeno negócio.</p></article>
-        <article class="lab a-glass rv" style="--i:1"><span class="a-label">Segurança //</span><h3>O semáforo dos dados</h3><p>As 3 regras de IA da sua empresa e o que nunca colar na ferramenta.</p></article>
-        <article class="lab a-glass rv" style="--i:2"><span class="a-label">Ao vivo //</span><h3>Instrução em português</h3><p>Uma tarefa do dia a dia pedida do jeito certo, e como conferir a resposta antes de usar.</p></article>
-        <article class="lab a-glass rv" style="--i:3"><span class="a-label">Ao vivo //</span><h3>Raio-x da presença digital</h3><p>Uma empresa e seus concorrentes vistos pela IA em poucos minutos.</p></article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="regra-faixa" aria-label="A regra da Altiora">
+<section class="regra-faixa" aria-label="Seu próximo contratado">
   <div class="regra-bg" role="img" aria-label="Uma mão segurando uma esfera de luz azul"></div>
   <div class="a-container">
     <div class="regra rv from-right">
       <div class="dot" aria-hidden="true"></div>
-      <p>A IA prepara. <span>Você aprova.</span></p>
-      <small>A regra que vale para tudo o que a IA fizer na sua empresa: a decisão fica na sua mão.</small>
+      <p>Seu próximo contratado <span>não é uma pessoa.</span></p>
+      <small>Mas ele precisa de tudo que uma pessoa precisa para render: mesa, treinamento, processo e ferramentas. É isso que você monta com a gente.</small>
     </div>
   </div>
 </section>
 
-<section class="a-section" id="depois">
+<section class="a-section" id="noites">
   <div class="a-container">
     <div class="head rv">
-      <span class="a-label">Você sai com //</span>
-      <h2>O que você leva para casa.</h2>
+      <span class="a-label">As 5 noites //</span>
+      <h2>Uma noite para cada degrau.</h2>
+      <p>Do jeito que você já contrata gente, agora com a IA. Informal, com café e a sua empresa na mesa. Ninguém sai programador: você sai com a IA trabalhando numa tarefa real da sua empresa.</p>
+    </div>
+    <div class="labs-wrap rv zoom">
+      <div class="labs labs-5" id="labs">
+        <article class="lab a-glass rv" style="--i:0"><span class="a-label">Noite 1 //</span><h3>Mesa</h3><p>Conta, regras e o lugar da IA na sua empresa.</p></article>
+        <article class="lab a-glass rv" style="--i:1"><span class="a-label">Noite 2 //</span><h3>Treinamento</h3><p>A sua empresa explicada para a IA.</p></article>
+        <article class="lab a-glass rv" style="--i:2"><span class="a-label">Noite 3 //</span><h3>Processo</h3><p>A sua primeira tarefa, passo a passo.</p></article>
+        <article class="lab a-glass rv" style="--i:3"><span class="a-label">Noite 4 //</span><h3>Ferramentas</h3><p>A IA conectada aos seus sistemas.</p></article>
+        <article class="lab a-glass rv" style="--i:4"><span class="a-label">Noite 5 //</span><h3>Calendário</h3><p>A tarefa rodando sozinha, com segurança.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="a-section" id="por-que-agora">
+  <div class="a-container">
+    <div class="head rv">
+      <span class="a-label">Por que agora //</span>
+      <h2>Todo mundo já usa. Quase ninguém usa direito.</h2>
+      <p>Usar o chat para perguntar não tira trabalho da sua mesa. Quem começa direito agora não está atrasado: está na frente.</p>
     </div>
     <div class="leva-grid">
     <figure class="leva-img rv from-left"><img src="assets/aprendizado-negocio.jpg" alt="Do aprendizado de IA à inteligência de negócio" loading="lazy" width="900" height="1125"></figure>
     <div class="leva">
-      <div class="a-card rv" style="--i:0"><div class="a-numero" data-count="3">3</div><h3>Regras de IA da sua empresa</h3><p>O semáforo dos dados: o que pode, o que pede cuidado e o que nunca vai para a IA.</p></div>
-      <div class="a-card rv" style="--i:1"><div class="a-numero" data-count="7">7</div><h3>Dias de testes para começar</h3><p>Um plano simples para você colocar em prática na semana seguinte, no seu próprio negócio.</p></div>
-      <div class="a-card rv" style="--i:2"><div class="a-numero">2027</div><h3>O próximo passo</h3><p>Você conhece a turma completa de fevereiro de 2027 e pode garantir a sua vaga ali mesmo.</p></div>
+      <div class="a-card rv" style="--i:0"><div class="a-numero">52%</div><h3>Já usaram IA</h3><p>dos donos de pequenos negócios no Brasil usaram IA nas duas semanas antes da pesquisa.</p></div>
+      <div class="a-card rv" style="--i:1"><div class="a-numero">6%</div><h3>Têm resultado de verdade</h3><p>das empresas no mundo têm resultado significativo com IA: 5% ou mais do lucro vindo dela.</p></div>
+      <div class="a-card rv" style="--i:2"><h3>O concorrente silencioso</h3><p>Em todo setor tem alguém fazendo o mesmo que você, com metade do custo. E ele não vai te contar.</p></div>
     </div>
     </div>
+    <p class="fonte rv">Fontes: Sebrae e Meta, Transformação Digital nos Pequenos Negócios 2026 (7.182 entrevistas); McKinsey, The State of AI 2026 (1.719 respondentes).</p>
   </div>
 </section>
 
-<section class="a-section" id="local" style="padding-top:0" aria-labelledby="local-tit">
-  <h2 class="sr-only" id="local-tit">Data, local e quem conduz</h2>
+<section class="a-section" id="turmas" aria-labelledby="turmas-tit">
+  <div class="a-container">
+    <div class="head rv">
+      <span class="a-label">Turmas //</span>
+      <h2 id="turmas-tit">Turma de fevereiro de 2027</h2>
+    </div>
+  </div>
   <div class="a-container ficha">
     <dl class="a-card rv from-left">
-      <dt>Data</dt><dd>Terça, 15 de dezembro de 2026</dd>
-      <dt>Horário</dt><dd>18h às 22h</dd>
-      <dt>Local</dt><dd>Comfort Suites São José do Rio Preto<small>Av. Brigadeiro Faria Lima, 5005 · Vila São José · <a href="https://www.google.com/maps/search/?api=1&query=Comfort+Suites+S%C3%A3o+Jos%C3%A9+do+Rio+Preto+Av.+Brigadeiro+Faria+Lima+5005">abrir no mapa</a></small></dd>
-      <dt>Formato</dt><dd>Presencial, com coffee break</dd>
-      <dt>Vagas</dt><dd>30, exclusivas para convidados</dd>
-      <dt>Investimento</dt><dd>Gratuito</dd>
+      <dt>Datas</dt><dd>22 a 26 de fevereiro de 2027, de segunda a sexta</dd>
+      <dt>Horário</dt><dd>18h às 22h · 5 encontros de 4 horas</dd>
+      <dt>Local</dt><dd>Comfort Suites São José do Rio Preto<small>Av. Brigadeiro Faria Lima, 5005 · Vila São José · <a href="https://www.google.com/maps/search/?api=1&query=Comfort+Suites+S%C3%A3o+Jos%C3%A9+do+Rio+Preto+Av.+Brigadeiro+Faria+Lima+5005" target="_blank" rel="noopener">abrir no mapa</a></small></dd>
+      <dt>Formato</dt><dd>Presencial, informal, com café</dd>
+      <dt>Vagas</dt><dd>Vagas limitadas</dd>
     </dl>
     <div class="quem a-glass rv from-right" style="--i:1">
       <span class="a-label">Quem conduz //</span>
       <h3>Fernando Cardoso e Karlen</h3>
-      <p>Sócios da Altiora · escola de IA para iniciantes. Uma noite para você sair usando a IA no seu negócio, com calma e com método.</p>
+      <p>Sócios da Altiora. O Fernando tem mais de 20 anos em tecnologia e mais de 100 projetos de implantação. O Karlen é empresário da indústria há 10 anos e levou a IA para dentro da própria empresa.</p>
     </div>
   </div>
 </section>
 
-<section class="a-section ondas" id="inscricao">
+<section class="a-section ondas" id="investimento" style="padding-top:0">
   <div class="ondas-bg" aria-hidden="true"></div>
   <div class="a-container">
     <div class="oferta a-glass rv zoom">
       <div>
-        <span class="a-label">Turma completa // 22.02.2027</span>
-        <h2>Estamos preparando um treinamento premium, na medida certa para empresários.</h2>
-        <p>5 encontros de 4 horas para levar a IA para a rotina da sua empresa, passo a passo, do primeiro clique ao resultado. Conteúdo direto ao ponto, com foco no seu negócio.</p>
-        <ul class="chips" aria-label="Formas de pagamento"><li class="a-chip">Pix</li><li class="a-chip">Cartão de crédito</li><li class="a-chip">Boleto</li></ul>
+        <span class="a-label">Investimento //</span>
+        <h2>Uma vaga na turma de fevereiro.</h2>
+        <p>5 noites, 20 horas, com a IA trabalhando numa tarefa real da sua empresa no fim. Faça a sua conta: divida o investimento pelo que a tarefa que mais te irrita custa por mês.</p>
+        <ul class="chips" aria-label="Formas de pagamento"><li class="a-chip">Pix</li><li class="a-chip">Boleto</li><li class="a-chip">Cartão em até 10x</li></ul>
       </div>
       <div class="preco">
-        <small>Valor do investimento</small>
-        <strong class="sob">Sob consulta</strong>
-        <small>Fale com a gente e receba a proposta com as condições de pagamento: Pix, boleto ou em até 10x no cartão.</small>
-        <a class="a-btn a-btn--primario" href="https://wa.me/5517996480946?text=Ol%C3%A1%2C%20quero%20saber%20o%20investimento%20da%20turma%20completa%20da%20Altiora%20(fevereiro%20de%202027)." target="_blank" rel="noopener">Consultar valor no WhatsApp →</a>
-        <a class="a-btn a-btn--fantasma" href="https://link.mercadopago.com.br/fernandoaltiora" target="_blank" rel="noopener" data-checkout>Já combinei: pagar agora</a>
-        <small>Pagamento seguro pelo Mercado Pago</small>
+        <small>Por pessoa</small>
+        <strong class="sob">R$ 4.997</strong>
+        <small>ou 10x de R$ 499,70 sem juros no cartão. Pix e boleto à vista.</small>
+        <a class="a-btn a-btn--primario" href="#inscricao">Quero esta turma →</a>
+        <small>A vaga é confirmada após o pagamento aprovado. <a href="termos/">Termos da inscrição</a></small>
       </div>
     </div>
   </div>
 </section>
 
-<section class="fim" id="reservar">
+<section class="a-section" id="como-funciona">
+  <div class="a-container">
+    <div class="head rv">
+      <span class="a-label">Como funciona //</span>
+      <h2>Três passos até a sua vaga.</h2>
+    </div>
+    <div class="leva passos">
+      <div class="a-card rv" style="--i:0"><div class="a-numero">1</div><h3>Escolha a turma</h3><p>Veja as datas e o local da turma de fevereiro.</p></div>
+      <div class="a-card rv" style="--i:1"><div class="a-numero">2</div><h3>Preencha o formulário</h3><p>Com os dados da sua empresa. Leva poucos minutos.</p></div>
+      <div class="a-card rv" style="--i:2"><div class="a-numero">3</div><h3>Faça o pagamento</h3><p>Na tela seguinte, por Pix, boleto ou cartão. A vaga é confirmada após o pagamento aprovado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="a-section" id="inscricao" style="padding-top:0">
+  <div class="a-container">
+    <div class="form-bloco a-glass rv">
+      <span class="a-label">Inscrição //</span>
+      <h2>Inscrição na turma de fevereiro</h2>
+      <!-- [LINK_FORMS]: o embed do Google Forms entra aqui quando o Fernando enviar o link. Não inventar link. -->
+      <p class="em-breve">Formulário de inscrição em breve.</p>
+      <p>Enquanto isso, o Karlen tira as suas dúvidas pelo WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fim" id="contato">
   <div class="bg" aria-hidden="true"></div>
   <div class="a-container rv">
-    <span class="a-label">Reservar //</span>
-    <h2>Garanta a sua vaga para o dia 15.</h2>
-    <p>As vagas são por convite. Fale com o Karlen ou com o Fernando e confirme a sua presença.</p>
-    <a class="a-btn a-btn--primario" href="https://wa.me/5517996480946?text=Ol%C3%A1%2C%20quero%20reservar%20minha%20vaga%20na%20palestra%20da%20Altiora%20em%2015%2F12." target="_blank" rel="noopener">Reservar pelo WhatsApp →</a>
+    <span class="a-label">Contato //</span>
+    <h2>Em que degrau a sua empresa vai estar em março?</h2>
+    <p>Ficou com alguma dúvida sobre a turma? Fale com o Karlen.</p>
+    <a class="a-btn a-btn--primario" href="https://wa.me/5517996480946?text=Ol%C3%A1%2C%20quero%20tirar%20uma%20d%C3%BAvida%20sobre%20a%20turma%20de%20fevereiro%20de%202027." target="_blank" rel="noopener">Falar no WhatsApp →</a>
     <div class="contato">WhatsApp: (17) 99648-0946 · com o Karlen</div>
   </div>
 </section>
@@ -576,7 +621,8 @@ footer p{margin:0;color:var(--prata);font-size:var(--fs-small);max-width:52ch}
 <footer>
   <div class="a-container">
     <img src="assets/logo-horizontal.svg" width="215" height="76" alt="Altiora, escola de IA para iniciantes">
-    <p>IA aplicada ao dia a dia da sua empresa, do primeiro clique ao resultado. · © 2026 Altiora</p>
+    <p>© 2026 Altiora · IA aplicada ao dia a dia da sua empresa, do primeiro clique ao resultado.</p>
+    <p class="legal"><a href="termos/">Termos da inscrição</a> · <a href="privacidade/">Aviso de privacidade</a><br>CNPJ: a confirmar · Endereço: a confirmar</p>
   </div>
 </footer>
 
