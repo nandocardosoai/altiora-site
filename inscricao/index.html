@@ -508,9 +508,11 @@ const TURMAS={
   '2027-04':{nome:'Turma de 5 a 9/04/2027',cartao:'https://www.asaas.com/c/eaw98os01ul5dgvf',avista:'https://www.asaas.com/c/mgvxf71bygk7nofx'}
 };
 const sel=document.getElementById('turma'),tit=document.getElementById('titulo'),avisoT=document.getElementById('aviso-turma'),btn=f.querySelector('.enviar'),BTN=btn.textContent;
-const mostra=()=>{const t=TURMAS[sel.value];tit.textContent=t?t.nome:'Escolha a sua turma';document.getElementById('turma-nome').value=t?t.nome:'';document.title=t?'Inscrição · '+t.nome+' · Altiora':'Inscrição · Turmas 2027 · Altiora';avisoT.hidden=!t||sel.value==='2027-02';limpa(sel)};
+const mostra=()=>{const t=TURMAS[sel.value];tit.textContent=t?t.nome:'Escolha a sua turma';document.getElementById('turma-nome').value=t?t.nome:'';document.title=t?'Inscrição · '+t.nome+' · Altiora':'Inscrição · Turmas 2027 · Altiora';avisoT.hidden=!t||sel.value==='2027-02'||sel.value==='teste-interno';limpa(sel)};
 const limpa=el=>{const alvo=el.type==='radio'?el.closest('fieldset'):el;alvo.removeAttribute('aria-invalid');const m=document.getElementById(el.id?'erro-'+el.id:'erro-pag');if(m){m.remove();const d=(alvo.getAttribute('aria-describedby')||'').split(' ').filter(x=>x&&x!==m.id).join(' ');d?alvo.setAttribute('aria-describedby',d):alvo.removeAttribute('aria-describedby')}};
-const q=new URLSearchParams(location.search).get('turma');if(q&&TURMAS[q])sel.value=q;
+const q=new URLSearchParams(location.search).get('turma');
+if(q==='teste-interno'){TURMAS[q]={nome:'TESTE interno (não é inscrição)',cartao:'https://www.asaas.com/c/kn5xhi4lb6hx1xk0',avista:'https://www.asaas.com/c/kn5xhi4lb6hx1xk0'};sel.add(new Option(TURMAS[q].nome,q))}
+if(q&&TURMAS[q])sel.value=q;
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdB2Cd6fKKRUFigIxJZwVq9Ro3tQ7MZ2IQygCeVDJ0cXrMNdw/formResponse';
 const msg=t=>{erro.textContent=t;erro.classList.add('on');erro.scrollIntoView({block:'center',behavior:'smooth'})};
 const marca=(el,t)=>{const radio=el.type==='radio',alvo=radio?el.closest('fieldset'):el;const p=document.createElement('p');p.className='erro-campo';p.id=radio?'erro-pag':'erro-'+el.id;p.setAttribute('role','alert');p.textContent=t;
