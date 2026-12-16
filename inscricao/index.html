@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inscrição · Turma de fevereiro de 2027 · Altiora</title>
+<title>Inscrição · Turmas 2027 · Altiora</title>
 <meta name="description" content="Inscrição nas turmas de 2027 da Altiora: 5 noites, das 18h às 22h, em São José do Rio Preto.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
@@ -424,7 +424,7 @@ footer .legal a{color:var(--prata)}
 .form-card .grid{display:grid;gap:20px;grid-template-columns:1fr 1fr}
 @media(max-width:640px){.form-card .grid{grid-template-columns:1fr}}
 .form-card .full{grid-column:1/-1}
-.a-field input,.a-field select{width:100%;min-height:48px;padding:0 14px;border-radius:8px;background:rgba(28,42,58,.85);border:1px solid rgba(176,186,197,.3);color:var(--gelo);font:400 17px var(--font-body,Inter,sans-serif)}
+.a-field input,.a-field select{width:100%;min-height:48px;padding:0 14px;border-radius:8px;background:rgba(28,42,58,.85);border:1px solid rgba(176,186,197,.6);color:var(--gelo);font:400 17px var(--font-body,Inter,sans-serif)}
 .a-field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--prata) 50%),linear-gradient(135deg,var(--prata) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat}
 .a-field select:focus{outline:none;border-color:var(--ciano);box-shadow:var(--glow-ciano)}
 .a-field label{color:var(--gelo)!important;font-size:15px}
@@ -432,7 +432,7 @@ footer .legal a{color:var(--prata)}
 .a-field small{display:block;color:var(--prata);font-size:13px;margin-top:6px}
 .pag{border:0;margin:22px 0 0;padding:0}
 .pag legend{color:var(--gelo);font-size:15px;font-weight:600;margin-bottom:10px}
-.pag-op{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:10px;border:1px solid rgba(176,186,197,.3);background:rgba(28,42,58,.6);cursor:pointer;margin-bottom:10px;color:var(--gelo);font-size:15px;line-height:1.45}
+.pag-op{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:10px;border:1px solid rgba(176,186,197,.6);background:rgba(28,42,58,.6);cursor:pointer;margin-bottom:10px;color:var(--gelo);font-size:15px;line-height:1.45}
 .pag-op input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ciano)}
 .pag-op small{display:block;color:var(--prata);font-size:13px}
 .pag-op:has(input:checked){border-color:var(--ciano);box-shadow:0 0 0 1px var(--ciano) inset}
@@ -448,6 +448,12 @@ footer .legal a{color:var(--prata)}
 .passos-mini{display:flex;gap:8px;align-items:center;font:600 12px var(--font-mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--prata);margin:0 0 20px}
 .passos-mini b{color:var(--ciano)}
 .passos-mini span.lin{flex:0 0 24px;height:1px;background:linear-gradient(90deg,var(--ciano),var(--laranja))}
+.passos-mini b,.passos-mini span:not(.lin){white-space:nowrap}
+@media(max-width:480px){.passos-mini{flex-wrap:wrap;row-gap:6px;gap:6px;letter-spacing:.04em;font-size:11px}.passos-mini span.lin{flex-basis:12px}}
+.aviso-turma{margin:10px 0 0;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,122,0,.45);background:rgba(255,122,0,.07);color:var(--gelo);font-size:14px;line-height:1.5}
+.a-field [aria-invalid=true],.pag[aria-invalid=true] .pag-op{border-color:var(--laranja)!important;box-shadow:0 0 0 1px var(--laranja)}
+.erro-campo{margin:6px 0 0;color:#FFB27A;font-size:14px;font-weight:600}
+.enviar{white-space:nowrap}
 </style>
 </head>
 <body class="altiora">
@@ -456,24 +462,24 @@ footer .legal a{color:var(--prata)}
 <main class="insc">
   <div class="bg" aria-hidden="true"></div>
   <div class="a-container wrap">
-    <p class="passos-mini"><b>1 · Seus dados</b><span class="lin"></span>2 · Pagamento<span class="lin"></span>3 · Vaga confirmada</p>
+    <p class="passos-mini"><b>1 · Seus dados</b><span class="lin" aria-hidden="true"></span><span>2 · Pagamento</span><span class="lin" aria-hidden="true"></span><span>3 · Vaga confirmada</span></p>
     <span class="a-label">Inscrição //</span>
     <h1 id="titulo">Escolha a sua turma</h1>
     <p class="lead">Preencha os seus dados. Ao enviar, você vai direto para o pagamento seguro. A vaga é confirmada após o pagamento aprovado.</p>
     <ul class="resumo"><li class="a-chip">De segunda a sexta · 18h às 22h</li><li class="a-chip">Comfort Suites · Rio Preto</li><li class="a-chip">R$ 4.997 ou 10x de R$ 499,70</li></ul>
     <form id="form" class="form-card a-glass" novalidate>
       <div class="grid">
-        <div class="a-field full"><label for="turma">Turma <span class="req">*</span></label><select id="turma" required><option value="">Escolha</option><option value="2027-02">Turma de 22 a 26/02/2027</option><option value="2027-03a">Turma de 1 a 5/03/2027</option><option value="2027-03b">Turma de 15 a 19/03/2027</option><option value="2027-04">Turma de 5 a 9/04/2027</option></select><input type="hidden" id="turma-nome" name="entry.2096119050"></div>
+        <div class="a-field full"><label for="turma">Turma <span class="req">*</span></label><select id="turma" aria-describedby="aviso-turma" required><option value="">Escolha</option><option value="2027-02">Turma de 22 a 26/02/2027</option><option value="2027-03a">Turma de 1 a 5/03/2027</option><option value="2027-03b">Turma de 15 a 19/03/2027</option><option value="2027-04">Turma de 5 a 9/04/2027</option></select><input type="hidden" id="turma-nome" name="entry.2096119050"><p class="aviso-turma" id="aviso-turma" hidden>Turma sujeita a fechamento: ela só acontece se as 20 vagas forem preenchidas. O local pode mudar; a previsão é manter o mesmo hotel. Qualquer mudança é avisada com pelo menos 7 dias e você escolhe entre reembolso ou troca de turma.</p></div>
         <div class="a-field full"><label for="nome">Nome completo <span class="req">*</span></label><input id="nome" name="entry.770536941" autocomplete="name" required></div>
         <div class="a-field"><label for="whats">WhatsApp com DDD <span class="req">*</span></label><input id="whats" name="entry.1513615924" type="tel" inputmode="tel" autocomplete="tel" placeholder="(17) 90000-0000" required></div>
         <div class="a-field"><label for="email">E-mail <span class="req">*</span></label><input id="email" name="entry.1918388831" type="email" autocomplete="email" required></div>
         <div class="a-field"><label for="empresa">Nome da empresa <span class="req">*</span></label><input id="empresa" name="entry.2115036697" autocomplete="organization" required></div>
-        <div class="a-field"><label for="ramo">Ramo da empresa <span class="req">*</span></label><input id="ramo" name="entry.569618936" placeholder="Ex.: loja de roupas, contabilidade" required></div>
+        <div class="a-field"><label for="ramo">Ramo da empresa <span class="req">*</span></label><input id="ramo" name="entry.569618936" aria-describedby="ramo-dica" required><small id="ramo-dica">Ex.: loja de roupas, contabilidade.</small></div>
         <div class="a-field"><label for="cidade">Cidade <span class="req">*</span></label><input id="cidade" name="entry.829747578" autocomplete="address-level2" required></div>
         <div class="a-field"><label for="papel">O seu papel na empresa <span class="req">*</span></label><select id="papel" name="entry.9095323" required><option value="">Escolha</option><option>Dono ou sócio</option><option>Gestor</option><option>Funcionário indicado pela empresa</option></select></div>
         <div class="a-field"><label for="qtd">Quantas pessoas da empresa vão participar? <span class="req">*</span></label><select id="qtd" name="entry.22292807" required><option value="">Escolha</option><option>1</option><option>2</option><option>3 ou mais</option></select><small>Cada pessoa faz a sua inscrição.</small></div>
         <div class="a-field"><label for="origem">Como conheceu a Altiora? <span class="req">*</span></label><select id="origem" name="entry.1531831126" required><option value="">Escolha</option><option>Palestra de 15/12</option><option>Indicação</option><option>Redes sociais</option><option>Outro</option></select></div>
-        <div class="a-field full"><label for="cnpj">CNPJ da empresa (opcional)</label><input id="cnpj" name="entry.940937225" inputmode="numeric" placeholder="Para a nota fiscal sair em nome da empresa"></div>
+        <div class="a-field full"><label for="cnpj">CNPJ da empresa (opcional)</label><input id="cnpj" name="entry.940937225" inputmode="numeric" aria-describedby="cnpj-dica"><small id="cnpj-dica">Para a nota fiscal sair em nome da empresa.</small></div>
       </div>
       <fieldset class="pag">
         <legend>Como você vai pagar? <span class="req">*</span></legend>
@@ -481,12 +487,12 @@ footer .legal a{color:var(--prata)}
         <label class="pag-op"><input type="radio" name="pagamento" value="avista"><span>Pix ou boleto à vista: R$ 4.997<small>O boleto vence no mesmo dia em que é gerado.</small></span></label>
       </fieldset>
       <div class="checks">
-        <label class="check"><input type="checkbox" name="entry.1930500878" value="Li e aceito os Termos da inscrição (altiora.ia.br/termos) e li o Aviso de privacidade (altiora.ia.br/privacidade)" required><span>Li e aceito os <a href="../termos/" target="_blank" rel="noopener">Termos da inscrição</a> e li o <a href="../privacidade/" target="_blank" rel="noopener">Aviso de privacidade</a>. <span class="req" style="color:var(--laranja)">*</span></span></label>
+        <label class="check"><input type="checkbox" id="termos" name="entry.1930500878" value="Li e aceito os Termos da inscrição (altiora.ia.br/termos) e li o Aviso de privacidade (altiora.ia.br/privacidade)" required><span>Li e aceito os <a href="../termos/" target="_blank" rel="noopener">Termos da inscrição</a> e li o <a href="../privacidade/" target="_blank" rel="noopener">Aviso de privacidade</a>. <span class="req" style="color:var(--laranja)">*</span></span></label>
         <label class="check"><input type="checkbox" name="entry.440515171" value="Quero receber novidades da Altiora por WhatsApp e e-mail"><span>Quero receber novidades da Altiora por WhatsApp e e-mail.</span></label>
         <label class="check"><input type="checkbox" name="entry.440515171" value="Autorizo o uso de fotos e vídeos em que eu apareça durante o treinamento, nas redes da Altiora"><span>Autorizo o uso de fotos e vídeos em que eu apareça durante o treinamento, nas redes da Altiora.</span></label>
       </div>
       <div class="erro" id="erro" role="alert"></div>
-      <button class="a-btn a-btn--primario enviar" type="submit">Enviar e ir para o pagamento →</button>
+      <button class="a-btn a-btn--primario enviar" type="submit">Ir para o pagamento →</button>
       <p class="aviso">Pagamento seguro pelo Asaas: Pix ou boleto à vista, ou cartão em até 10x sem juros.</p>
     </form>
   </div>
@@ -501,21 +507,32 @@ const TURMAS={
   '2027-03b':{nome:'Turma de 15 a 19/03/2027',cartao:'https://www.asaas.com/c/b8ca7ojmoxh0ee7x',avista:'https://www.asaas.com/c/z1ul2j2h9xa0uzmk'},
   '2027-04':{nome:'Turma de 5 a 9/04/2027',cartao:'https://www.asaas.com/c/eaw98os01ul5dgvf',avista:'https://www.asaas.com/c/mgvxf71bygk7nofx'}
 };
-const sel=document.getElementById('turma'),tit=document.getElementById('titulo');
-const mostra=()=>{const t=TURMAS[sel.value];tit.textContent=t?t.nome:'Escolha a sua turma';document.getElementById('turma-nome').value=t?t.nome:''};
-const q=new URLSearchParams(location.search).get('turma');if(q&&TURMAS[q])sel.value=q;mostra();sel.addEventListener('change',mostra);
+const sel=document.getElementById('turma'),tit=document.getElementById('titulo'),avisoT=document.getElementById('aviso-turma'),btn=f.querySelector('.enviar'),BTN=btn.textContent;
+const mostra=()=>{const t=TURMAS[sel.value];tit.textContent=t?t.nome:'Escolha a sua turma';document.getElementById('turma-nome').value=t?t.nome:'';document.title=t?'Inscrição · '+t.nome+' · Altiora':'Inscrição · Turmas 2027 · Altiora';avisoT.hidden=!t||sel.value==='2027-02';limpa(sel)};
+const limpa=el=>{const alvo=el.type==='radio'?el.closest('fieldset'):el;alvo.removeAttribute('aria-invalid');const m=document.getElementById(el.id?'erro-'+el.id:'erro-pag');if(m){m.remove();const d=(alvo.getAttribute('aria-describedby')||'').split(' ').filter(x=>x&&x!==m.id).join(' ');d?alvo.setAttribute('aria-describedby',d):alvo.removeAttribute('aria-describedby')}};
+const q=new URLSearchParams(location.search).get('turma');if(q&&TURMAS[q])sel.value=q;
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdB2Cd6fKKRUFigIxJZwVq9Ro3tQ7MZ2IQygCeVDJ0cXrMNdw/formResponse';
 const msg=t=>{erro.textContent=t;erro.classList.add('on');erro.scrollIntoView({block:'center',behavior:'smooth'})};
+const marca=(el,t)=>{const radio=el.type==='radio',alvo=radio?el.closest('fieldset'):el;const p=document.createElement('p');p.className='erro-campo';p.id=radio?'erro-pag':'erro-'+el.id;p.setAttribute('role','alert');p.textContent=t;
+  if(radio)alvo.appendChild(p);else if(el.type==='checkbox')el.closest('label').after(p);else el.closest('.a-field').appendChild(p);
+  alvo.setAttribute('aria-invalid','true');alvo.setAttribute('aria-describedby',((alvo.getAttribute('aria-describedby')||'')+' '+p.id).trim());
+  (radio||el.type==='checkbox'?el.closest(radio?'fieldset':'label'):el.closest('.a-field')).scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true})};
+const nomeDo=el=>{const l=f.querySelector('label[for="'+el.id+'"]');return l?l.textContent.replace('*','').trim():'este campo'};
+mostra();sel.addEventListener('change',mostra);
+f.addEventListener('input',e=>{if(e.target.matches('[aria-invalid=true],.pag input'))limpa(e.target)});
+f.addEventListener('change',e=>{if(e.target.type==='checkbox'||e.target.type==='radio')limpa(e.target)});
+let enviando=false;
 f.addEventListener('submit',async e=>{
-  e.preventDefault();erro.classList.remove('on');
+  e.preventDefault();if(enviando)return;erro.classList.remove('on');
+  f.querySelectorAll('[required],.pag input').forEach(limpa);
   const bad=[...f.querySelectorAll('[required]')].find(el=>el.type==='radio'?!f.querySelector('input[name=pagamento]:checked'):el.type==='checkbox'?!el.checked:!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value)));
-  if(bad){bad.focus();msg(bad===sel?'Escolha a sua turma.':bad.type==='radio'?'Escolha como você vai pagar.':bad.type==='checkbox'?'Para continuar, marque que leu e aceita os Termos e o Aviso de privacidade.':'Confira o campo destacado: ele é obrigatório.');return}
-  const tel=f.whats.value.replace(/\D/g,'');if(tel.length<10){f.whats.focus();msg('Confira o WhatsApp: coloque o DDD e o número.');return}
-  f.classList.add('enviando');f.querySelector('.enviar').textContent='Enviando…';
+  if(bad){marca(bad,bad===sel?'Escolha a sua turma.':bad.type==='radio'?'Escolha como você vai pagar.':bad.type==='checkbox'?'Para continuar, marque que leu e aceita os Termos e o Aviso de privacidade.':bad.type==='email'&&bad.value.trim()?'Confira o e-mail: parece incompleto.':(bad.tagName==='SELECT'?'Escolha: ':'Preencha: ')+nomeDo(bad)+'.');return}
+  const tel=f.whats.value.replace(/\D/g,'');if(tel.length<10){marca(f.whats,'Confira o WhatsApp: coloque o DDD e o número.');return}
+  enviando=true;btn.disabled=true;f.classList.add('enviando');btn.textContent='Enviando…';
   const pag=f.querySelector('input[name=pagamento]:checked').value;const dados=new URLSearchParams(new FormData(f));dados.delete('pagamento');
-  try{await Promise.race([fetch(FORM,{method:'POST',mode:'no-cors',body:dados}),new Promise(r=>setTimeout(r,4000))]);
+  try{await Promise.race([fetch(FORM,{method:'POST',mode:'no-cors',keepalive:true,body:dados}),new Promise(r=>setTimeout(r,12000))]);
     location.href=TURMAS[sel.value][pag];
-  }catch(err){f.classList.remove('enviando');f.querySelector('.enviar').textContent='Enviar e ir para o pagamento →';msg('Não conseguimos enviar agora. Verifique a internet e tente de novo, ou fale com o Karlen no WhatsApp (17) 99648-0946.')}
+  }catch(err){enviando=false;btn.disabled=false;f.classList.remove('enviando');btn.textContent=BTN;msg('Não conseguimos enviar agora. Verifique a internet e tente de novo, ou fale com o Karlen no WhatsApp (17) 99648-0946.')}
 });
 }
 </script>
