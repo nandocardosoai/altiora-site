@@ -434,6 +434,9 @@ footer .legal a{color:var(--prata)}
 .turma-obs{margin:8px 0 0;color:var(--prata);font-size:var(--fs-small);max-width:70ch}
 .turma .a-btn{flex:none;white-space:nowrap}
 @media(max-width:720px){.turma{flex-direction:column;align-items:stretch}.turma .a-btn{width:100%;text-align:center}}
+.turma--completa{position:relative;overflow:hidden}
+.turma--completa .turma-info{opacity:.45;filter:grayscale(.8)}
+.turma-tarja{flex:none;font:700 13px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gelo);padding:10px 16px;border-radius:999px;border:1px solid rgba(176,186,197,.45);background:rgba(176,186,197,.12)}
 .turmas-local{margin:20px 0 0;color:var(--prata);font-size:var(--fs-small)}
 .turmas-local a{color:var(--horizonte)}
 .quem-bloco{padding:clamp(24px,4vw,48px);max-width:900px}
@@ -559,6 +562,14 @@ footer .legal a{color:var(--prata)}
       <p>Todas iguais: 5 noites de 4 horas, presencial, informal e com café. 20 vagas por turma, preenchidas pela ordem de pagamento.</p>
     </div>
     <ul class="turmas">
+      <li class="turma turma--completa a-card rv" style="--i:0">
+        <div class="turma-info">
+          <span class="turma-mes">Janeiro</span>
+          <h3>11 a 15 de janeiro de 2027</h3>
+          <p class="turma-det">De segunda a sexta · 18h às 22h · Comfort Suites, Rio Preto · 20 vagas</p>
+        </div>
+        <span class="turma-tarja">Turma completa</span>
+      </li>
       <li class="turma a-card rv" style="--i:0">
         <div class="turma-info">
           <span class="turma-mes">Fevereiro</span>
