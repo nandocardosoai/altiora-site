@@ -430,6 +430,12 @@ footer .legal a{color:var(--prata)}
 .a-field label{color:var(--gelo)!important;font-size:15px}
 .a-field .req{color:var(--laranja)}
 .a-field small{display:block;color:var(--prata);font-size:13px;margin-top:6px}
+.pag{border:0;margin:22px 0 0;padding:0}
+.pag legend{color:var(--gelo);font-size:15px;font-weight:600;margin-bottom:10px}
+.pag-op{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:10px;border:1px solid rgba(176,186,197,.3);background:rgba(28,42,58,.6);cursor:pointer;margin-bottom:10px;color:var(--gelo);font-size:15px;line-height:1.45}
+.pag-op input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ciano)}
+.pag-op small{display:block;color:var(--prata);font-size:13px}
+.pag-op:has(input:checked){border-color:var(--ciano);box-shadow:0 0 0 1px var(--ciano) inset}
 .check{display:flex;gap:12px;align-items:flex-start;color:var(--gelo);font-size:15px;line-height:1.5;cursor:pointer}
 .check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--ciano)}
 .check a{color:var(--horizonte)}
@@ -468,6 +474,11 @@ footer .legal a{color:var(--prata)}
         <div class="a-field"><label for="origem">Como conheceu a Altiora? <span class="req">*</span></label><select id="origem" name="entry.1531831126" required><option value="">Escolha</option><option>Palestra de 15/12</option><option>Indicação</option><option>Redes sociais</option><option>Outro</option></select></div>
         <div class="a-field full"><label for="cnpj">CNPJ da empresa (opcional)</label><input id="cnpj" name="entry.940937225" inputmode="numeric" placeholder="Para a nota fiscal sair em nome da empresa"></div>
       </div>
+      <fieldset class="pag">
+        <legend>Como você vai pagar? <span class="req">*</span></legend>
+        <label class="pag-op"><input type="radio" name="pagamento" value="cartao" required><span>Cartão de crédito em até 10x de R$ 499,70 sem juros<small>Parcelado só no cartão.</small></span></label>
+        <label class="pag-op"><input type="radio" name="pagamento" value="avista"><span>Pix ou boleto à vista: R$ 4.997<small>O boleto vence no mesmo dia em que é gerado.</small></span></label>
+      </fieldset>
       <div class="checks">
         <label class="check"><input type="checkbox" name="entry.1930500878" value="Li e aceito os Termos da inscrição (altiora.ia.br/termos) e li o Aviso de privacidade (altiora.ia.br/privacidade)" required><span>Li e aceito os <a href="../termos/" target="_blank" rel="noopener">Termos da inscrição</a> e li o <a href="../privacidade/" target="_blank" rel="noopener">Aviso de privacidade</a>. <span class="req" style="color:var(--laranja)">*</span></span></label>
         <label class="check"><input type="checkbox" name="entry.440515171" value="Quero receber novidades da Altiora por WhatsApp e e-mail"><span>Quero receber novidades da Altiora por WhatsApp e e-mail.</span></label>
@@ -479,21 +490,21 @@ footer .legal a{color:var(--prata)}
     </form>
   </div>
 </main>
-<footer><div class="a-container"><p>© 2026 Altiora · IA aplicada ao dia a dia da sua empresa, do primeiro clique ao resultado.</p><p class="legal"><a href="../termos/">Termos da inscrição</a> · <a href="../privacidade/">Aviso de privacidade</a><br>Vendido por 57.689.107 Luiz Fernando Cardoso (MEI) · CNPJ 57.689.107/0001-06 · Endereço: Av. do Guacá, 116, apto 128 B, Lauzane Paulista, São Paulo-SP</p></div></footer>
+<footer><div class="a-container"><p>© 2026 Altiora · IA aplicada ao dia a dia da sua empresa, do primeiro clique ao resultado.</p><p class="legal"><a href="../termos/">Termos da inscrição</a> · <a href="../privacidade/">Aviso de privacidade</a><br>Vendido por 57.689.107 Luiz Fernando Cardoso (MEI) · CNPJ 57.689.107/0001-06 · Endereço: Av. do Guacá, 116, apto 128 B, Lauzane Paulista, São Paulo-SP, CEP 02435-000</p></div></footer>
 <script>
 {
 const f=document.getElementById('form'),erro=document.getElementById('erro');
-const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdB2Cd6fKKRUFigIxJZwVq9Ro3tQ7MZ2IQygCeVDJ0cXrMNdw/formResponse',CHECKOUT='https://www.asaas.com/c/f7ch5ug884kvioxw';
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdB2Cd6fKKRUFigIxJZwVq9Ro3tQ7MZ2IQygCeVDJ0cXrMNdw/formResponse',CHECKOUT={cartao:'https://www.asaas.com/c/f7ch5ug884kvioxw',avista:'https://www.asaas.com/c/bls8xzqhzl04efrj'};
 const msg=t=>{erro.textContent=t;erro.classList.add('on');erro.scrollIntoView({block:'center',behavior:'smooth'})};
 f.addEventListener('submit',async e=>{
   e.preventDefault();erro.classList.remove('on');
-  const bad=[...f.querySelectorAll('[required]')].find(el=>el.type==='checkbox'?!el.checked:!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value)));
-  if(bad){bad.focus();msg(bad.type==='checkbox'?'Para continuar, marque que leu e aceita os Termos e o Aviso de privacidade.':'Confira o campo destacado: ele é obrigatório.');return}
+  const bad=[...f.querySelectorAll('[required]')].find(el=>el.type==='radio'?!f.querySelector('input[name=pagamento]:checked'):el.type==='checkbox'?!el.checked:!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value)));
+  if(bad){bad.focus();msg(bad.type==='radio'?'Escolha como você vai pagar.':bad.type==='checkbox'?'Para continuar, marque que leu e aceita os Termos e o Aviso de privacidade.':'Confira o campo destacado: ele é obrigatório.');return}
   const tel=f.whats.value.replace(/\D/g,'');if(tel.length<10){f.whats.focus();msg('Confira o WhatsApp: coloque o DDD e o número.');return}
   f.classList.add('enviando');f.querySelector('.enviar').textContent='Enviando…';
-  const dados=new URLSearchParams(new FormData(f));
+  const pag=f.querySelector('input[name=pagamento]:checked').value;const dados=new URLSearchParams(new FormData(f));dados.delete('pagamento');
   try{await Promise.race([fetch(FORM,{method:'POST',mode:'no-cors',body:dados}),new Promise(r=>setTimeout(r,4000))]);
-    location.href=CHECKOUT;
+    location.href=CHECKOUT[pag];
   }catch(err){f.classList.remove('enviando');f.querySelector('.enviar').textContent='Enviar e ir para o pagamento →';msg('Não conseguimos enviar agora. Verifique a internet e tente de novo, ou fale com o Karlen no WhatsApp (17) 99648-0946.')}
 });
 }
