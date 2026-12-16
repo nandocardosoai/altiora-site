@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inscrição · Turma de fevereiro de 2027 · Altiora</title>
-<meta name="description" content="Inscrição na turma de fevereiro de 2027 da Altiora: 5 noites, de 22 a 26/02/2027, em São José do Rio Preto.">
+<meta name="description" content="Inscrição nas turmas de 2027 da Altiora: 5 noites, das 18h às 22h, em São José do Rio Preto.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -452,17 +452,18 @@ footer .legal a{color:var(--prata)}
 </head>
 <body class="altiora">
 <a class="pular" href="#form">Pular para o formulário</a>
-<header class="nav a-glass scrolled"><div class="a-container"><a href="../" aria-label="Altiora, início"><img src="../assets/logo-horizontal.svg" width="215" height="76" alt="Altiora, escola de IA para iniciantes"></a><a class="a-btn a-btn--fantasma" href="../#turmas">Ver a turma</a></div></header>
+<header class="nav a-glass scrolled"><div class="a-container"><a href="../" aria-label="Altiora, início"><img src="../assets/logo-horizontal.svg" width="215" height="76" alt="Altiora, escola de IA para iniciantes"></a><a class="a-btn a-btn--fantasma" href="../#turmas">Ver as turmas</a></div></header>
 <main class="insc">
   <div class="bg" aria-hidden="true"></div>
   <div class="a-container wrap">
     <p class="passos-mini"><b>1 · Seus dados</b><span class="lin"></span>2 · Pagamento<span class="lin"></span>3 · Vaga confirmada</p>
     <span class="a-label">Inscrição //</span>
-    <h1>Turma de fevereiro de 2027</h1>
+    <h1 id="titulo">Escolha a sua turma</h1>
     <p class="lead">Preencha os seus dados. Ao enviar, você vai direto para o pagamento seguro. A vaga é confirmada após o pagamento aprovado.</p>
-    <ul class="resumo"><li class="a-chip">22 a 26/02/2027 · 18h às 22h</li><li class="a-chip">Comfort Suites · Rio Preto</li><li class="a-chip">R$ 4.997 ou 10x de R$ 499,70</li></ul>
+    <ul class="resumo"><li class="a-chip">De segunda a sexta · 18h às 22h</li><li class="a-chip">Comfort Suites · Rio Preto</li><li class="a-chip">R$ 4.997 ou 10x de R$ 499,70</li></ul>
     <form id="form" class="form-card a-glass" novalidate>
       <div class="grid">
+        <div class="a-field full"><label for="turma">Turma <span class="req">*</span></label><select id="turma" required><option value="">Escolha</option><option value="2027-02">Turma de 22 a 26/02/2027</option><option value="2027-03a">Turma de 1 a 5/03/2027</option><option value="2027-03b">Turma de 15 a 19/03/2027</option><option value="2027-04">Turma de 5 a 9/04/2027</option></select><input type="hidden" id="turma-nome" name="entry.2096119050"></div>
         <div class="a-field full"><label for="nome">Nome completo <span class="req">*</span></label><input id="nome" name="entry.770536941" autocomplete="name" required></div>
         <div class="a-field"><label for="whats">WhatsApp com DDD <span class="req">*</span></label><input id="whats" name="entry.1513615924" type="tel" inputmode="tel" autocomplete="tel" placeholder="(17) 90000-0000" required></div>
         <div class="a-field"><label for="email">E-mail <span class="req">*</span></label><input id="email" name="entry.1918388831" type="email" autocomplete="email" required></div>
@@ -494,17 +495,26 @@ footer .legal a{color:var(--prata)}
 <script>
 {
 const f=document.getElementById('form'),erro=document.getElementById('erro');
-const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdB2Cd6fKKRUFigIxJZwVq9Ro3tQ7MZ2IQygCeVDJ0cXrMNdw/formResponse',CHECKOUT={cartao:'https://www.asaas.com/c/f7ch5ug884kvioxw',avista:'https://www.asaas.com/c/bls8xzqhzl04efrj'};
+const TURMAS={
+  '2027-02':{nome:'Turma de 22 a 26/02/2027',cartao:'https://www.asaas.com/c/f7ch5ug884kvioxw',avista:'https://www.asaas.com/c/bls8xzqhzl04efrj'},
+  '2027-03a':{nome:'Turma de 1 a 5/03/2027',cartao:'https://www.asaas.com/c/7ds357tq2ciyenn4',avista:'https://www.asaas.com/c/aa889v2eip6vyeun'},
+  '2027-03b':{nome:'Turma de 15 a 19/03/2027',cartao:'https://www.asaas.com/c/b8ca7ojmoxh0ee7x',avista:'https://www.asaas.com/c/z1ul2j2h9xa0uzmk'},
+  '2027-04':{nome:'Turma de 5 a 9/04/2027',cartao:'https://www.asaas.com/c/eaw98os01ul5dgvf',avista:'https://www.asaas.com/c/mgvxf71bygk7nofx'}
+};
+const sel=document.getElementById('turma'),tit=document.getElementById('titulo');
+const mostra=()=>{const t=TURMAS[sel.value];tit.textContent=t?t.nome:'Escolha a sua turma';document.getElementById('turma-nome').value=t?t.nome:''};
+const q=new URLSearchParams(location.search).get('turma');if(q&&TURMAS[q])sel.value=q;mostra();sel.addEventListener('change',mostra);
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdB2Cd6fKKRUFigIxJZwVq9Ro3tQ7MZ2IQygCeVDJ0cXrMNdw/formResponse';
 const msg=t=>{erro.textContent=t;erro.classList.add('on');erro.scrollIntoView({block:'center',behavior:'smooth'})};
 f.addEventListener('submit',async e=>{
   e.preventDefault();erro.classList.remove('on');
   const bad=[...f.querySelectorAll('[required]')].find(el=>el.type==='radio'?!f.querySelector('input[name=pagamento]:checked'):el.type==='checkbox'?!el.checked:!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value)));
-  if(bad){bad.focus();msg(bad.type==='radio'?'Escolha como você vai pagar.':bad.type==='checkbox'?'Para continuar, marque que leu e aceita os Termos e o Aviso de privacidade.':'Confira o campo destacado: ele é obrigatório.');return}
+  if(bad){bad.focus();msg(bad===sel?'Escolha a sua turma.':bad.type==='radio'?'Escolha como você vai pagar.':bad.type==='checkbox'?'Para continuar, marque que leu e aceita os Termos e o Aviso de privacidade.':'Confira o campo destacado: ele é obrigatório.');return}
   const tel=f.whats.value.replace(/\D/g,'');if(tel.length<10){f.whats.focus();msg('Confira o WhatsApp: coloque o DDD e o número.');return}
   f.classList.add('enviando');f.querySelector('.enviar').textContent='Enviando…';
   const pag=f.querySelector('input[name=pagamento]:checked').value;const dados=new URLSearchParams(new FormData(f));dados.delete('pagamento');
   try{await Promise.race([fetch(FORM,{method:'POST',mode:'no-cors',body:dados}),new Promise(r=>setTimeout(r,4000))]);
-    location.href=CHECKOUT[pag];
+    location.href=TURMAS[sel.value][pag];
   }catch(err){f.classList.remove('enviando');f.querySelector('.enviar').textContent='Enviar e ir para o pagamento →';msg('Não conseguimos enviar agora. Verifique a internet e tente de novo, ou fale com o Karlen no WhatsApp (17) 99648-0946.')}
 });
 }
